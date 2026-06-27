@@ -1,0 +1,526 @@
+{
+  "campaigns": [
+    {
+      "id": "8a021e73",
+      "timestamp": "2026-04-22T10:24:58.409556",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers 30-50",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.25,
+        "conversion_rate": 3.56,
+        "roi_score": 3.13,
+        "impressions": 46133,
+        "clicks": 1038,
+        "conversions": 36,
+        "cost_per_click": 48.15,
+        "cost_per_conversion": 1388.89
+      },
+      "agent_decisions": {
+        "tone_used": "professional",
+        "headline": "Your Dream Home is Here",
+        "budget_split": {
+          "search_ads": 0.55,
+          "display_ads": 0.25,
+          "social_ads": 0.2
+        },
+        "bid_strategy": "maximize_conversions",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "e5460e29",
+      "timestamp": "2026-04-22T10:24:58.442148",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers 30-50",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.8,
+        "conversion_rate": 4.34,
+        "roi_score": 5.47,
+        "impressions": 41678,
+        "clicks": 1167,
+        "conversions": 50,
+        "cost_per_click": 42.84,
+        "cost_per_conversion": 1000.0
+      },
+      "agent_decisions": {
+        "tone_used": "emotional_storytelling",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "0aeeae6b",
+      "timestamp": "2026-04-22T10:39:20.993450",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 3.49,
+        "conversion_rate": 4.76,
+        "roi_score": 4.68,
+        "impressions": 33381,
+        "clicks": 1165,
+        "conversions": 55,
+        "cost_per_click": 42.91,
+        "cost_per_conversion": 909.09
+      },
+      "agent_decisions": {
+        "tone_used": "emotional_storytelling",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "e17e6f31",
+      "timestamp": "2026-04-22T10:58:14.038469",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.97,
+        "conversion_rate": 4.09,
+        "roi_score": 4.51,
+        "impressions": 36228,
+        "clicks": 1076,
+        "conversions": 44,
+        "cost_per_click": 46.43,
+        "cost_per_conversion": 1136.36
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "c7b9b9fd",
+      "timestamp": "2026-04-22T11:23:56.928405",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 3.17,
+        "conversion_rate": 4.77,
+        "roi_score": 5.85,
+        "impressions": 38580,
+        "clicks": 1223,
+        "conversions": 58,
+        "cost_per_click": 40.87,
+        "cost_per_conversion": 862.07
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "45d49a6b",
+      "timestamp": "2026-04-22T11:24:11.163152",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.69,
+        "conversion_rate": 4.72,
+        "roi_score": 5.26,
+        "impressions": 43717,
+        "clicks": 1176,
+        "conversions": 55,
+        "cost_per_click": 42.51,
+        "cost_per_conversion": 909.09
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "8cd19ec9",
+      "timestamp": "2026-04-22T11:24:29.672494",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.91,
+        "conversion_rate": 4.41,
+        "roi_score": 4.45,
+        "impressions": 34879,
+        "clicks": 1015,
+        "conversions": 44,
+        "cost_per_click": 49.24,
+        "cost_per_conversion": 1136.36
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "3b2def58",
+      "timestamp": "2026-04-22T11:34:09.699550",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 3.0,
+        "conversion_rate": 4.85,
+        "roi_score": 5.28,
+        "impressions": 34366,
+        "clicks": 1031,
+        "conversions": 50,
+        "cost_per_click": 48.48,
+        "cost_per_conversion": 1000.0
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "42604d6c",
+      "timestamp": "2026-04-22T11:34:52.867043",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 3.27,
+        "conversion_rate": 4.39,
+        "roi_score": 5.63,
+        "impressions": 35259,
+        "clicks": 1153,
+        "conversions": 50,
+        "cost_per_click": 43.36,
+        "cost_per_conversion": 1000.0
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "68131717",
+      "timestamp": "2026-04-22T11:35:16.774202",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.83,
+        "conversion_rate": 3.98,
+        "roi_score": 3.89,
+        "impressions": 35971,
+        "clicks": 1018,
+        "conversions": 40,
+        "cost_per_click": 49.08,
+        "cost_per_conversion": 1250.0
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "cf13b4f4",
+      "timestamp": "2026-04-22T21:52:06.875686",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 3.18,
+        "conversion_rate": 4.09,
+        "roi_score": 4.38,
+        "impressions": 34591,
+        "clicks": 1100,
+        "conversions": 44,
+        "cost_per_click": 45.43,
+        "cost_per_conversion": 1136.36
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "d2593c55",
+      "timestamp": "2026-04-22T21:52:14.621122",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.77,
+        "conversion_rate": 4.28,
+        "roi_score": 4.03,
+        "impressions": 39530,
+        "clicks": 1095,
+        "conversions": 46,
+        "cost_per_click": 45.66,
+        "cost_per_conversion": 1086.96
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "4e94b2b6",
+      "timestamp": "2026-04-22T21:52:18.485712",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.74,
+        "conversion_rate": 4.26,
+        "roi_score": 5.26,
+        "impressions": 44744,
+        "clicks": 1226,
+        "conversions": 52,
+        "cost_per_click": 40.75,
+        "cost_per_conversion": 961.54
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "8a059831",
+      "timestamp": "2026-04-22T21:52:29.511723",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.99,
+        "conversion_rate": 4.42,
+        "roi_score": 5.67,
+        "impressions": 41137,
+        "clicks": 1230,
+        "conversions": 54,
+        "cost_per_click": 40.63,
+        "cost_per_conversion": 925.93
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "4d47e3e7",
+      "timestamp": "2026-04-22T21:52:33.319459",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 3.05,
+        "conversion_rate": 4.94,
+        "roi_score": 4.61,
+        "impressions": 36163,
+        "clicks": 1103,
+        "conversions": 54,
+        "cost_per_click": 45.3,
+        "cost_per_conversion": 925.93
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "05657ef5",
+      "timestamp": "2026-04-22T21:52:36.886428",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.63,
+        "conversion_rate": 4.31,
+        "roi_score": 5.21,
+        "impressions": 41178,
+        "clicks": 1083,
+        "conversions": 46,
+        "cost_per_click": 46.13,
+        "cost_per_conversion": 1086.96
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "899f7ee4",
+      "timestamp": "2026-04-22T21:52:40.270022",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.79,
+        "conversion_rate": 4.45,
+        "roi_score": 5.24,
+        "impressions": 40071,
+        "clicks": 1118,
+        "conversions": 49,
+        "cost_per_click": 44.69,
+        "cost_per_conversion": 1020.41
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    },
+    {
+      "id": "021ddf76",
+      "timestamp": "2026-04-24T20:55:12.649670",
+      "campaign_type": "real_estate",
+      "product_name": "Skyline Heights",
+      "target_audience": "Home buyers aged 30-50, upper middle class",
+      "budget": 50000.0,
+      "metrics": {
+        "ctr": 2.59,
+        "conversion_rate": 4.17,
+        "roi_score": 5.07,
+        "impressions": 44247,
+        "clicks": 1146,
+        "conversions": 47,
+        "cost_per_click": 43.61,
+        "cost_per_conversion": 1063.83
+      },
+      "agent_decisions": {
+        "tone_used": "benefit_focused",
+        "headline": "\u20b945L Onwards \u2014 0% Brokerage, RERA Approved",
+        "budget_split": {
+          "search_ads": 0.4,
+          "display_ads": 0.3,
+          "social_ads": 0.3
+        },
+        "bid_strategy": "target_roas",
+        "audience_age_group": "30-50"
+      }
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Universal Agent — Demo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; }
+
+  /* ── Hero ──────────────────────────────────────────────────────────────── */
+  .hero { max-width: 720px; margin: 0 auto; text-align: center; padding: 80px 24px 40px; }
+  h1 { font-size: 2.4rem; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
+  h1 span { color: #2563eb; }
+  .sub { font-size: 1.1rem; color: #475569; line-height: 1.7; margin-bottom: 24px; }
+  .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; border-radius: 6px; padding: 4px 12px; font-size: 13px; font-weight: 600; margin: 4px; }
+  .code-block { background: #1e293b; color: #e2e8f0; border-radius: 10px; padding: 20px 24px; text-align: left; margin: 32px 0; font-size: 13px; line-height: 1.8; }
+  .code-block .comment { color: #64748b; }
+  .code-block .keyword { color: #7dd3fc; }
+  .code-block .string  { color: #86efac; }
+  .arrow { font-size: 2rem; color: #2563eb; margin: 8px 0; display: block; }
+
+  /* ── Agent Control Panel (home page) ───────────────────────────────────── */
+  .control-section {
+    max-width: 900px; margin: 0 auto 60px; padding: 0 24px;
+  }
+  .control-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .control-title { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .control-sub   { font-size: 13px; color: #64748b; margin-top: 2px; }
+  .control-actions { display: flex; gap: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 14px; border-radius: 8px; border: none;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s; font-family: inherit;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-lock-all   { background: #dc2626; color: #fff; }
+  .btn-lock-all:hover:not(:disabled)   { background: #b91c1c; }
+  .btn-unlock-all { background: #065f46; color: #fff; }
+  .btn-unlock-all:hover:not(:disabled) { background: #064e3b; }
+  .btn-dashboard  { background: #1e293b; color: #e2e8f0; text-decoration: none; }
+  .btn-dashboard:hover { background: #0f172a; }
+
+  /* ── Mini agent cards (home page) ──────────────────────────────────────── */
+  .agents-mini-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .mini-card {
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .mini-card:hover { border-color: #cbd5e1; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .mini-card.locked { border-color: #fca5a5; background: #fff5f5; }
+  .mini-card.offline { opacity: 0.55; }
+  .mini-card-top { display: flex; align-items: center; gap: 10px; }
+  .mini-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .mini-name { font-size: 14px; font-weight: 700; color: #0f172a; }
+  .mini-app  { font-size: 11px; color: #94a3b8; margin-top: 1px; }
+  .mini-badge {
+    margin-left: auto; font-size: 10px; font-weight: 700;
+    padding: 2px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }
+  .badge-active  { background: #dcfce7; color: #166534; }
+  .badge-locked  { background: #fee2e2; color: #991b1b; }
+  .badge-offline { background: #e2e8f0; color: #475569; }   /* ≥4.5:1 on white */
+  .mini-sessions { font-size: 11px; color: #64748b; }
+  .mini-sessions strong { color: #0f172a; }
+  .mini-lock-btn {
+    width: 100%; padding: 7px; border-radius: 7px; border: none;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s; font-family: inherit;
+  }
+  .mini-lock-btn.do-lock   { background: #dc2626; color: #fff; border: 1px solid #b91c1c; }   /* white on red ≥4.5:1 */
+  .mini-lock-btn.do-lock:hover   { background: #b91c1c; }
+  .mini-lock-btn.do-unlock { background: #065f46; color: #fff; border: 1px solid #064e3b; }   /* white on dark-green ≥4.5:1 */
+  .mini-lock-btn.do-unlock:hover { background: #064e3b; }
+  .mini-lock-btn.do-offline { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; cursor: not-allowed; }  /* ≥4.5:1 */
+  .mini-lock-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* ── Global lock banner ────────────────────────────────────────────────── */
+  .locked-banner {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+    background: #dc2626; color: #fff; padding: 10px 20px;
+    text-align: center; font-size: 14px; font-weight: 600;
+  }
+  .locked-banner.visible { display: block; }
+
+  /* ── Toast ─────────────────────────────────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 52px; right: 24px; z-index: 10000;
+    background: #1e293b; color: #f1f5f9; border-radius: 10px;
+    padding: 10px 16px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    transform: translateY(60px); opacity: 0; transition: all 0.2s;
+    max-width: 320px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.error { background: #7f1d1d; }
+</style>
+</head>
+<body>
+
+<!-- Global locked banner -->
+<div class="locked-banner" id="lockedBanner">
+  🔒 One or more agents are LOCKED — API tokens protected. Use the controls below or the Agent Dashboard to manage.
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>Universal <span>AI Agent</span></h1>
+  <p class="sub">One agent. Any domain. Any application. Configure once, plug in anywhere.</p>
+
+  <span class="badge">FastAPI</span>
+  <span class="badge">Angular</span>
+  <span class="badge">React</span>
+  <span class="badge">Plain HTML</span>
+  <span class="badge">Any Python App</span>
+
+  <div class="code-block">
+    <div class="comment"># Integrate into any FastAPI app — 3 lines</div>
+    <div><span class="keyword">from</span> universal_agent.adapters.fastapi_adapter <span class="keyword">import</span> mount_agent</div>
+    <div>mount_agent(app)</div>
+    <div>&nbsp;</div>
+    <div class="comment"># Your app now has /agent/chat, /agents, /agents-dashboard</div>
+  </div>
+
+  <span class="arrow">↓</span>
+  <p class="sub">The chat widget is live in the bottom-right corner. Try it now.</p>
+
+  <div class="code-block">
+    <div class="comment">&lt;!-- Embed in any HTML page — 1 script tag --&gt;</div>
+    <div><span class="keyword">&lt;script</span></div>
+    <div>&nbsp;&nbsp;src=<span class="string">"universal-agent.js"</span></div>
+    <div>&nbsp;&nbsp;data-agent-url=<span class="string">"http://localhost:8000"</span></div>
+    <div>&nbsp;&nbsp;data-agent-name=<span class="string">"Assistant"</span></div>
+    <div>&nbsp;&nbsp;data-color=<span class="string">"#2563eb"</span></div>
+    <div><span class="keyword">&gt;&lt;/script&gt;</span></div>
+  </div>
+</div>
+
+<!-- ── Agent Control Panel ──────────────────────────────────────────────── -->
+<div class="control-section">
+  <div class="control-header">
+    <div>
+      <div class="control-title">🎛️ Agent Control Panel</div>
+      <div class="control-sub">Lock or unlock each agent independently to protect API tokens.</div>
+    </div>
+    <div class="control-actions">
+      <a href="/agents-dashboard" class="btn btn-dashboard">📊 Full Dashboard</a>
+      <button class="btn btn-unlock-all" id="btnUnlockAll" onclick="doGlobal('unlock-all')">🔓 Unlock All</button>
+      <button class="btn btn-lock-all"   id="btnLockAll"   onclick="doGlobal('lock-all')">🔒 Lock All</button>
+    </div>
+  </div>
+
+  <div class="agents-mini-grid" id="miniGrid">
+    <!-- filled by JS -->
+    <div style="color:#94a3b8;font-size:13px;padding:20px 0;">Loading agents…</div>
+  </div>
+</div>
+
+<!-- The chat widget — agent URL set from origin -->
+<script id="ua-sdk-script" src="/sdk/universal-agent.js"
+  data-agent-name="Universal Agent"
+  data-color="#2563eb"
+  data-position="bottom-right"></script>
+<script>
+  document.getElementById('ua-sdk-script').dataset.agentUrl = globalThis.location.origin;
+</script>
+
+<script type="module">
+  const BASE = globalThis.location.origin;
+
+  function agentState(a) {
+    if (!a.online) return { badgeCls: 'badge-offline', badgeTxt: 'Offline', btnCls: 'do-offline', btnTxt: '⚠ Offline', action: null };
+    if (a.locked)  return { badgeCls: 'badge-locked',  badgeTxt: 'Locked',  btnCls: 'do-unlock',  btnTxt: '🔓 Unlock',  action: 'unlock' };
+    return           { badgeCls: 'badge-active',  badgeTxt: 'Active',  btnCls: 'do-lock',    btnTxt: '🔒 Lock',    action: 'lock' };
+  }
+
+  function miniCardHtml(a) {
+    const s = agentState(a);
+    const lockedCls  = a.locked  ? ' locked'  : '';
+    const offlineCls = a.online  ? ''          : ' offline';
+    const disabledAttr = a.online ? '' : 'disabled';
+    const onclickAttr  = a.online ? `onclick="toggleAgent('${a.id}','${s.action}')"` : '';
+    const sessions = a.online ? a.active_sessions : '—';
+    const tools    = a.online ? (a.tools?.length ?? 0) : '—';
+    return `
+    <div class="mini-card${lockedCls}${offlineCls}" id="mini-${a.id}">
+      <div class="mini-card-top">
+        <div class="mini-icon" style="background:${a.color}22;border:1px solid ${a.color}44">${a.icon ?? '🤖'}</div>
+        <div>
+          <div class="mini-name">${a.name}</div>
+          <div class="mini-app">${a.app}</div>
+        </div>
+        <span class="mini-badge ${s.badgeCls}">${s.badgeTxt}</span>
+      </div>
+      <div class="mini-sessions">
+        Sessions: <strong>${sessions}</strong>
+        &nbsp;·&nbsp; Tools: <strong>${tools}</strong>
+        &nbsp;·&nbsp; Port: <strong>:${a.port}</strong>
+      </div>
+      <button class="mini-lock-btn ${s.btnCls}" ${onclickAttr} ${disabledAttr}>
+        ${s.btnTxt}
+      </button>
+    </div>`;
+  }
+
+  async function loadAgents() {
+    try {
+      const r = await fetch(`${BASE}/agents`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const data = await r.json();
+      document.getElementById('miniGrid').innerHTML = data.agents.map(miniCardHtml).join('');
+      const anyLocked = data.agents.some(a => a.locked);
+      document.getElementById('lockedBanner').classList.toggle('visible', anyLocked);
+    } catch (e) {
+      document.getElementById('miniGrid').innerHTML =
+        `<div style="color:#dc2626;font-size:13px">Could not load agents: ${e.message}</div>`;
+    }
+  }
+
+  globalThis.toggleAgent = async (agentId, action) => {
+    const btn = document.querySelector(`#mini-${agentId} button`);
+    if (btn) btn.disabled = true;
+    try {
+      const r = await fetch(`${BASE}/agents/${agentId}/${action}`, { method: 'POST' });
+      const d = await r.json();
+      const label = action === 'lock' ? 'locked 🔒' : 'unlocked 🔓';
+      const msg   = d.error ? `Error: ${d.error}` : `${d.agent ?? agentId} ${label}`;
+      showToast(msg, d.error ? 'error' : '');
+      await loadAgents();
+    } catch (e) {
+      showToast(`Error: ${e.message}`, 'error');
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  globalThis.doGlobal = async (action) => {
+    document.getElementById('btnLockAll').disabled =
+    document.getElementById('btnUnlockAll').disabled = true;
+    try {
+      const r = await fetch(`${BASE}/agents/${action}`, { method: 'POST' });
+      const d = await r.json();
+      const ok  = d.results?.filter(x => !x.error).length ?? 0;
+      const err = d.results?.filter(x =>  x.error).length ?? 0;
+      const suffix = err > 0 ? `, ${err} unreachable` : '';
+      const msg = action === 'lock-all'
+        ? `All agents locked 🔒 (${ok} ok${suffix})`
+        : `All agents unlocked 🔓 (${ok} ok${suffix})`;
+      showToast(msg, err > 0 ? 'error' : '');
+      await loadAgents();
+    } catch (e) {
+      showToast(`Error: ${e.message}`, 'error');
+    } finally {
+      document.getElementById('btnLockAll').disabled =
+      document.getElementById('btnUnlockAll').disabled = false;
+    }
+  };
+
+  let _tt;
+  function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `toast show${type === 'error' ? ' error' : ''}`;
+    clearTimeout(_tt);
+    _tt = setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  await loadAgents();
+  setInterval(loadAgents, 15000);
+</script>
+
+</body>
+</html>
